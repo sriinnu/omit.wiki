@@ -20,7 +20,7 @@ A `setup.py`, `build.gradle`, `Package.swift` or `*.csproj` changed. omit does n
 Git is configured to run hooks from another directory, so the gate in `.git/hooks` is shadowed. Re-run `npx @sriinnu/omit hook install`: it writes to the directory git actually runs hooks from.
 
 **The file count is one too high (Action, v0.4.1 and earlier)**
-Known bug: the verdict file counted itself. Line counts are right. Fixed on main.
+Known bug: the verdict file counted itself. Line counts are right. Fixed in v0.5.0: pin `sriinnu/omit@v0.5.0`.
 
 ## From `omit audit`
 
@@ -50,10 +50,10 @@ It needs a verified `new-dep` receipt in `.omit/receipts.jsonl` naming the omiss
 ## From codemode
 
 **`omit codemode needs its sandbox, which is not installed`**
-The sandbox is an optional peer. Run `npm install -g @earendil-works/pi-codemode` next to omit. It needs Node 22.19 or newer.
+The sandbox is an optional peer. Run `npm install -g @earendil-works/pi-codemode` next to omit. It needs Node 22.19 or newer. A Homebrew install already includes it.
 
 **`omit codemode` prints the usage line**
-That omit predates codemode (v0.4.1 or earlier). Install from GitHub until the next release: `npm install -g github:sriinnu/omit`.
+That omit predates codemode (v0.4.1 or earlier). Upgrade to 0.5.0 or later: `npm install -g @sriinnu/omit`.
 
 **`omit: output withheld, it carries aws-access-key (output line 3)`**
 The script returned something that matches a secret rule, so the whole result was held back. Filter it out in the script and return only what you need.

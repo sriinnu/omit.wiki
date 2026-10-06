@@ -6,19 +6,19 @@ Experimental, and read-only.
 
 ## Setup
 
-Codemode is on main and ships in the release after v0.4.1. Until that release is out, install from GitHub:
-
-```
-npm install -g github:sriinnu/omit @earendil-works/pi-codemode
-```
-
-After it, the npm package has it:
+Codemode ships in omit 0.5.0 and later.
 
 ```
 npm install -g @sriinnu/omit @earendil-works/pi-codemode
 ```
 
 `@earendil-works/pi-codemode` is the sandbox, and it is an optional peer: `omit` installs without it and every other command works without it. Codemode needs Node 22.19 or newer.
+
+With Homebrew there is nothing extra to install: the formula brings the sandbox with it.
+
+```
+brew install sriinnu/tap/omit
+```
 
 ### Any agent with a shell
 
