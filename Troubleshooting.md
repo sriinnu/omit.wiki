@@ -47,6 +47,29 @@ It needs a verified `new-dep` receipt in `.omit/receipts.jsonl` naming the omiss
 **You are a human and want it out of the way**
 `OMIT_OFF=1`.
 
+## From codemode
+
+**`omit codemode needs its sandbox, which is not installed`**
+The sandbox is an optional peer. Run `npm install -g @earendil-works/pi-codemode` next to omit. It needs Node 22.19 or newer.
+
+**`omit codemode` prints the usage line**
+That omit predates codemode (v0.4.1 or earlier). Install from GitHub until the next release: `npm install -g github:sriinnu/omit`.
+
+**`omit: output withheld, it carries aws-access-key (output line 3)`**
+The script returned something that matches a secret rule, so the whole result was held back. Filter it out in the script and return only what you need.
+
+**`[omit: 30008 characters cut here. …]`**
+The result was past 20,000 characters and lost its middle. Count, aggregate or filter in the script.
+
+**`<path> is outside the workspace`**
+Paths are relative to the directory the server started in and cannot leave it: no `..`, no absolute path, no symlink pointing out.
+
+**`fatal: not a git repository` from `files` or `grep`**
+Those two read the tree through git. `read` still works there.
+
+**`Script error (timeout)`**
+A script has 60 seconds.
+
 ## From the Action
 
 **Checkout fails on a private repo**

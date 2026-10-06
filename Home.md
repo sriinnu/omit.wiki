@@ -21,6 +21,7 @@ Then add the [[GitHub Action]] so every PR gets a verdict, whatever wrote the co
 | Copy-paste setup for your agent (Claude Code, Cursor, Codex, Copilot, Cline, Windsurf, …) | [GETTING-STARTED.md](https://github.com/sriinnu/omit/blob/main/GETTING-STARTED.md) |
 | The rules themselves, portable to any agent | [AGENTS.md](https://github.com/sriinnu/omit/blob/main/AGENTS.md) |
 | Setting up the PR verdict and reading each row of it | [[GitHub Action]] |
+| Letting an agent explore a repo without filling its context with every file it read | [[Codemode]] |
 | A gate, a sentinel or the Action said something you did not expect | [[Troubleshooting]] |
 | The receipt format and how `omit verify` re-checks it | [README: Receipts](https://github.com/sriinnu/omit#receipts-the-claim-and-the-evidence-in-one-line) |
 | Measuring omit against a baseline or another skill | [bench/](https://github.com/sriinnu/omit/tree/main/bench) |
