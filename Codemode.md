@@ -1,6 +1,6 @@
 # Codemode
 
-An agent exploring a repo pays for every intermediate result: each read and each grep is a round-trip whose raw output lands in the transcript and is sent again on every later turn. `omit codemode` is an MCP server with one tool. The model writes a script, the reads happen inside it, and only what the script returns comes back.
+An agent exploring a repo pays for every intermediate result: each read and each grep is a round-trip whose raw output lands in the transcript and is sent again on every later turn. With `omit codemode` the model writes a script, the reads happen inside it, and only what the script returns comes back.
 
 Experimental, and read-only.
 
@@ -20,7 +20,23 @@ npm install -g @sriinnu/omit @earendil-works/pi-codemode
 
 `@earendil-works/pi-codemode` is the sandbox, and it is an optional peer: `omit` installs without it and every other command works without it. Codemode needs Node 22.19 or newer.
 
-Then register the server with your agent:
+### Any agent with a shell
+
+Nothing has to be registered. `omit codemode run` takes a script on stdin, or from a file, and prints the answer:
+
+```sh
+omit codemode run <<'EOF'
+return (await tools.grep({ pattern: 'TODO' })).length
+EOF
+```
+
+Quote the delimiter (`'EOF'`) so the shell leaves the script alone. Exit status 1 means the script failed or its result was withheld.
+
+The `omit-codemode` skill teaches an agent when to reach for this and what a script can call. It is [`skills/omit-codemode/SKILL.md`](https://github.com/sriinnu/omit/blob/main/skills/omit-codemode/SKILL.md) in the repo: copy it into your agent's skills directory, for example `.claude/skills/omit-codemode/SKILL.md`.
+
+### As an MCP server
+
+For a host without a shell, or one where you would rather approve a single read-only tool:
 
 ```
 claude mcp add omit -- omit codemode        # Claude Code
@@ -37,7 +53,7 @@ The directory the server starts in is the workspace: every path is relative to i
 
 ## Writing a script
 
-`code` is the body of an async function, so `await` and `return` work at the top level.
+A script is the body of an async function, so `await` and `return` work at the top level.
 
 ```js
 const libs = (await tools.files({ under: 'lib' })).filter((f) => f.endsWith('.mjs'))

@@ -70,6 +70,12 @@ Those two read the tree through git. `read` still works there.
 **`Script error (timeout)`**
 A script has 60 seconds.
 
+**`omit codemode run` exits 1**
+The script failed or its result was withheld. What it printed says which.
+
+**The sandbox disappears from a checkout of omit**
+In the repo, `npm install --no-save @earendil-works/pi-codemode` toggles: a second run removes it. Run plain `npm install` there instead; the sandbox is a dev dependency.
+
 ## From the Action
 
 **Checkout fails on a private repo**
