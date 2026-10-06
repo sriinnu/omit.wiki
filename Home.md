@@ -9,6 +9,7 @@ This wiki is the how-to layer. It does not restate the README: a second copy of 
 ```
 npx @sriinnu/omit init            # drop the rule file into this repo (AGENTS.md by default)
 npx @sriinnu/omit hook install    # git pre-commit gate: works with any agent
+npx @sriinnu/omit hook install claude   # or codex, ribhu: live sentinels inside the agent (0.6.0+)
 ```
 
 Then add the [[GitHub Action]] so every PR gets a verdict, whatever wrote the code.

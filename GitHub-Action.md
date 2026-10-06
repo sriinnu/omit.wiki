@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: sriinnu/omit@v0.5.0
+      - uses: sriinnu/omit@v0.6.0
 ```
 
 Why each line is there:
@@ -38,7 +38,7 @@ Why each line is there:
 `exec` is off for a reason: a PR's receipts and its lint config are untrusted code, and this runs on pull requests. Turn it on only for repos whose PRs you already run code from:
 
 ```yaml
-      - uses: sriinnu/omit@v0.5.0
+      - uses: sriinnu/omit@v0.6.0
         with: { exec: true }
 ```
 

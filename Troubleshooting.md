@@ -20,7 +20,7 @@ A `setup.py`, `build.gradle`, `Package.swift` or `*.csproj` changed. omit does n
 Git is configured to run hooks from another directory, so the gate in `.git/hooks` is shadowed. Re-run `npx @sriinnu/omit hook install`: it writes to the directory git actually runs hooks from.
 
 **The file count is one too high (Action, v0.4.1 and earlier)**
-Known bug: the verdict file counted itself. Line counts are right. Fixed in v0.5.0: pin `sriinnu/omit@v0.5.0`.
+Known bug: the verdict file counted itself. Line counts are right. Fixed in v0.5.0: pin `sriinnu/omit@v0.5.0` or later.
 
 ## From `omit audit`
 
@@ -31,6 +31,9 @@ The base does not exist here: a typo, a shallow clone, or rewritten history. omi
 `--base` takes one revision, not a range.
 
 ## From the hooks
+
+**Not sure which hooks a session actually loads**
+`omit doctor` reads the Codex and Claude Code hook files a session would pick up and reports missing scripts, duplicate registrations and bad matchers. It never runs a hook it finds. (omit 0.6.0 and later.)
 
 **The session will not end: `the working tree changed but there is no readable .omit/final-draft.md`**
 That is the Final Draft gate. Do the deletion pass, run `npx @sriinnu/omit audit`, and write `.omit/final-draft.md` with the counts it prints, in the shape the gate parses: `files touched: <n>`, `lines +<added> −<removed>`, `new dependencies: <n>`. Untracked files count, and `git diff --stat` cannot see them, so take the numbers from `omit audit`.
